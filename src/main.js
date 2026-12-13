@@ -107,7 +107,11 @@ if (shot) {
   const staged = stageShot(shot, seed);
   screen = staged.screen;
   run = staged.run;
-  buttons = renderer.draw({ screen, run, level: run.level, now: 12.5, muted: false });
+  // A few frames at rising clock times so time-based art (stamp, trails,
+  // flicker) settles into the state a player would actually see.
+  for (const now of [12.5, 12.85, 13.2]) {
+    buttons = renderer.draw({ screen, run, level: run.level, now, muted: false });
+  }
   document.title = `Emberline shot ${shot}`;
 } else {
   let previous = performance.now();
